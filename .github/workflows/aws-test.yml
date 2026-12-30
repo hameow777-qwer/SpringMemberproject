@@ -1,12 +1,12 @@
 name: AWS Connection Test
 on:
   push:
-     branches: [main]
+    branches: [main]
 
 permissions:
-  id-tocken: write
+  id-token: write
   contents: read
-  
+
 jobs:
   test-aws:
     runs-on: ubuntu-latest
@@ -16,9 +16,9 @@ jobs:
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
-        with: 
+        with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION }}
-          
+
       - name: Check S3 Access
         run: aws s3 ls
